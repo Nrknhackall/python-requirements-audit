@@ -18,8 +18,9 @@ def inspect(text: str) -> list[dict[str, object]]:
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if " #" in line:
-            line = line.split(" #", 1)[0].rstrip()
+        comment = re.search(r"\s+#", line)
+        if comment:
+            line = line[:comment.start()].rstrip()
         marker = None
         if ";" in line:
             line, marker = (part.strip() for part in line.split(";", 1))
