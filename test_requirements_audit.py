@@ -17,6 +17,10 @@ class RequirementsAuditTests(unittest.TestCase):
         self.assertEqual(result[0]["name"], "colorama")
         self.assertEqual(result[0]["marker"], "python_version >= '3.11'")
 
+    def test_tab_separated_inline_comment(self):
+        result = inspect("demo==1.2\t# pinned\n")
+        self.assertEqual((result[0]["classification"], result[0]["error"]), ("exact-pin", None))
+
     def test_invalid_and_unsupported_lines(self):
         result = inspect("broken name\n-r base.txt\nfoo=>2\n")
         self.assertEqual([r["classification"] for r in result], ["invalid", "unsupported", "invalid"])
