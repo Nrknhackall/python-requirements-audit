@@ -14,7 +14,7 @@ python requirements_audit.py requirements.txt --json
 python requirements_audit.py requirements.txt --strict
 ```
 
-Markers after `;` are preserved in the report. This deliberately handles a simple requirements-file subset; include/constraint options, direct URLs, and continuation lines are reported as unsupported. Exit codes: 0 clean, 1 findings (or non-exact pins in strict mode), 2 unreadable file.
+Markers after `;` are preserved in the report. Distribution names are checked against the Python packaging name format. This deliberately handles a simple requirements-file subset; include/constraint options, direct URLs, and continuation lines are reported as unsupported. Exit codes: 0 clean, 1 findings (or non-exact pins in strict mode), 2 unreadable file.
 
 ## Tests
 
