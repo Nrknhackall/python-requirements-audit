@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-NAME = re.compile(r"\A(?P<name>[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)(?:\[[A-Za-z0-9_,.-]+\])?\s*(?P<rest>.*)\Z")
+NAME = re.compile(r"\A(?P<name>[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)(?:\[(?P<extras>[A-Za-z0-9_,.-]+)\])?\s*(?P<rest>.*)\Z")
 SPECIFIER = re.compile(r"^(?:===|==|!=|~=|>=|<=|>|<)\s*[^,\s]+(?:\s*,\s*(?:===|==|!=|~=|>=|<=|>|<)\s*[^,\s]+)*$")
 EXACT = re.compile(r"^==\s*[^,\s]+$")
 
@@ -30,6 +30,10 @@ def inspect(text: str) -> list[dict[str, object]]:
         match = NAME.fullmatch(line)
         if not match:
             results.append({"line": number, "requirement": line, "name": None, "classification": "invalid", "marker": marker, "error": "expected package name optionally followed by a version specifier"})
+            continue
+        extras = match.group("extras")
+        if extras is not None and any(not extra for extra in extras.split(",")):
+            results.append({"line": number, "requirement": line, "name": match.group("name"), "classification": "invalid", "marker": marker, "error": "extras must be non-empty names separated by commas"})
             continue
         rest = match.group("rest").strip()
         if not rest:
