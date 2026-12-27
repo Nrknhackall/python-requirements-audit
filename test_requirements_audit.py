@@ -21,6 +21,12 @@ class RequirementsAuditTests(unittest.TestCase):
         result = inspect("broken name\n-r base.txt\nfoo=>2\n")
         self.assertEqual([r["classification"] for r in result], ["invalid", "unsupported", "invalid"])
 
+    def test_distribution_names_must_end_with_ascii_alphanumeric(self):
+        invalid = inspect("demo-\ndemo.\ndemo_\n")
+        self.assertEqual([entry["classification"] for entry in invalid], ["invalid"] * 3)
+        valid = inspect("a\ndemo.foo-bar==1.0\n")
+        self.assertEqual([entry["classification"] for entry in valid], ["unpinned", "exact-pin"])
+
     def test_blank_and_comment_lines_ignored(self):
         self.assertEqual(inspect("\n # comment\n"), [])
 

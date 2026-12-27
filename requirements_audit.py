@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-NAME = re.compile(r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[A-Za-z0-9_,.-]+\])?\s*(?P<rest>.*)$")
+NAME = re.compile(r"\A(?P<name>[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)(?:\[[A-Za-z0-9_,.-]+\])?\s*(?P<rest>.*)\Z")
 SPECIFIER = re.compile(r"^(?:===|==|!=|~=|>=|<=|>|<)\s*[^,\s]+(?:\s*,\s*(?:===|==|!=|~=|>=|<=|>|<)\s*[^,\s]+)*$")
 EXACT = re.compile(r"^==\s*[^,\s]+$")
 
